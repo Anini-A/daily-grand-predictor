@@ -1,13 +1,13 @@
 {
-  "target_date": "2026-12-10",
+  "target_date": "2026-12-14",
   "numbers": [
     8,
-    18,
+    17,
     25,
     34,
     42
   ],
   "grand_number": 4,
-  "generated_at": "2026-12-08T22:35:27.561781Z",
+  "generated_at": "2026-12-12T04:26:41.644546Z",
   "newly_saved": false
 }
