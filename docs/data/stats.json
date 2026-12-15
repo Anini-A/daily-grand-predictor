@@ -1,5 +1,5 @@
 {
-  "draws_analyzed": 1059,
+  "draws_analyzed": 1060,
   "lucky_number": 37,
   "lucky_number_count": 128,
   "lucky_number_pct": 12.1,
@@ -36,7 +36,7 @@
       "count": 120
     },
     {
-      "number": 47,
+      "number": 27,
       "count": 116
     }
   ],
