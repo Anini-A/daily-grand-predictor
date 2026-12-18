@@ -1,10 +1,10 @@
 {
-  "draws_analyzed": 1060,
+  "draws_analyzed": 1061,
   "lucky_number": 37,
   "lucky_number_count": 128,
   "lucky_number_pct": 12.1,
   "lucky_grand": 2,
-  "lucky_grand_count": 184,
+  "lucky_grand_count": 185,
   "lucky_grand_pct": 17.4,
   "hot_numbers": [
     {
@@ -12,11 +12,11 @@
       "count": 128
     },
     {
-      "number": 14,
-      "count": 124
+      "number": 7,
+      "count": 125
     },
     {
-      "number": 7,
+      "number": 14,
       "count": 124
     },
     {
@@ -36,7 +36,7 @@
       "count": 120
     },
     {
-      "number": 27,
+      "number": 6,
       "count": 116
     }
   ],
@@ -114,19 +114,19 @@
   "forever_pick": {
     "numbers": [
       37,
-      14,
       7,
+      14,
       2,
       17
     ],
     "grand_number": 2,
     "counts": [
       128,
-      124,
+      125,
       124,
       120,
       120
     ],
-    "grand_count": 184
+    "grand_count": 185
   }
 }
