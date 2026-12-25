@@ -1,8 +1,8 @@
 {
-  "draws_analyzed": 1062,
+  "draws_analyzed": 1063,
   "lucky_number": 37,
   "lucky_number_count": 128,
-  "lucky_number_pct": 12.1,
+  "lucky_number_pct": 12.0,
   "lucky_grand": 2,
   "lucky_grand_count": 185,
   "lucky_grand_pct": 17.4,
@@ -36,8 +36,8 @@
       "count": 120
     },
     {
-      "number": 46,
-      "count": 116
+      "number": 6,
+      "count": 117
     }
   ],
   "cold_numbers": [
@@ -62,12 +62,12 @@
       "count": 95
     },
     {
-      "number": 22,
+      "number": 10,
       "count": 97
     },
     {
-      "number": 10,
-      "count": 97
+      "number": 22,
+      "count": 98
     },
     {
       "number": 15,
