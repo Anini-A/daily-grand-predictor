@@ -1,13 +1,36 @@
 {
-  "draws_audited": 95,
-  "model_avg_match": 0.484,
+  "draws_audited": 96,
+  "model_avg_match": 0.479,
   "theoretical_chance": 0.51,
-  "edge_over_chance": -0.026,
-  "z_score": -0.39,
+  "edge_over_chance": -0.031,
+  "z_score": -0.46,
   "grand_hits": 12,
-  "grand_hits_chance": 13.6,
+  "grand_hits_chance": 13.7,
   "verdict_key": "chance",
   "history": [
+    {
+      "date": "2026-12-31",
+      "drawn": [
+        3,
+        14,
+        21,
+        40,
+        43
+      ],
+      "predicted": [
+        8,
+        17,
+        25,
+        34,
+        42
+      ],
+      "model_hits": 0,
+      "random_baseline": 0.513,
+      "beats_pct_random": 0.0,
+      "grand_predicted": 4,
+      "grand_actual": 5,
+      "grand_hit": false
+    },
     {
       "date": "2026-12-28",
       "drawn": [
@@ -2196,6 +2219,27 @@
   ],
   "recent_draws": [
     {
+      "date": "2026-12-31",
+      "drawn": [
+        3,
+        14,
+        21,
+        40,
+        43
+      ],
+      "predicted": [
+        8,
+        17,
+        25,
+        34,
+        42
+      ],
+      "model_hits": 0,
+      "grand_predicted": 4,
+      "grand_actual": 5,
+      "grand_hit": false
+    },
+    {
       "date": "2026-12-28",
       "drawn": [
         5,
@@ -2697,27 +2741,6 @@
       "model_hits": 0,
       "grand_predicted": 4,
       "grand_actual": 3,
-      "grand_hit": false
-    },
-    {
-      "date": "2026-10-05",
-      "drawn": [
-        14,
-        33,
-        41,
-        42,
-        45
-      ],
-      "predicted": [
-        8,
-        17,
-        25,
-        33,
-        42
-      ],
-      "model_hits": 2,
-      "grand_predicted": 4,
-      "grand_actual": 2,
       "grand_hit": false
     }
   ]
