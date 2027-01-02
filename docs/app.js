@@ -132,29 +132,40 @@ function renderHero(lang, prediction) {
   `;
 }
 
-function renderKpis(lang, audit) {
-  const el = document.getElementById("kpis");
-  if (!audit || audit.draws_audited == null) {
-    el.innerHTML = `<div class="empty-state">${t(lang, "kpi_empty")}</div>`;
-    document.getElementById("verdict").textContent = "";
-    return;
+function methodCardHTML(lang, m) {
+  const title = `<h3 class="method-title">${t(lang, `method_${m.method}`)}</h3>`;
+  if (!m.draws_audited) {
+    return `<div class="method">${title}<p class="verdict">${t(lang, "method_empty")}</p></div>`;
   }
   const rows = [
-    [t(lang, "kpi_draws_audited"), audit.draws_audited, ""],
-    [t(lang, "kpi_model_avg"), `${audit.model_avg_match}/5`, t(lang, "kpi_chance_of", { v: audit.theoretical_chance })],
-    [t(lang, "kpi_edge"), `${audit.edge_over_chance >= 0 ? "+" : ""}${audit.edge_over_chance}`, t(lang, "kpi_z", { v: audit.z_score })],
-    [t(lang, "kpi_grand_hits"), `${audit.grand_hits}/${audit.draws_audited}`, t(lang, "kpi_chance", { v: audit.grand_hits_chance })],
+    [t(lang, "kpi_draws_audited"), m.draws_audited, ""],
+    [t(lang, "kpi_model_avg"), `${m.model_avg_match}/5`, t(lang, "kpi_chance_of", { v: m.theoretical_chance })],
+    [t(lang, "kpi_edge"), `${m.edge_over_chance >= 0 ? "+" : ""}${m.edge_over_chance}`, t(lang, "kpi_z", { v: m.z_score })],
+    [t(lang, "kpi_grand_hits"), `${m.grand_hits}/${m.draws_audited}`, t(lang, "kpi_chance", { v: m.grand_hits_chance })],
   ];
-  el.innerHTML = rows.map(([label, value, sub]) => `
+  const kpis = rows.map(([label, value, sub]) => `
     <div class="kpi">
       <div class="kpi-label">${label}</div>
       <div class="kpi-value">${value}</div>
       ${sub ? `<div class="kpi-sub">${sub}</div>` : ""}
     </div>
   `).join("");
+  return `
+    <div class="method">
+      ${title}
+      <div class="kpi-row">${kpis}</div>
+      <p class="verdict">${t(lang, `verdict_${m.verdict_key}`, { z: m.z_score })}</p>
+    </div>
+  `;
+}
 
-  const verdictKey = { chance: "verdict_chance", above: "verdict_above", below: "verdict_below" }[audit.verdict_key];
-  document.getElementById("verdict").innerHTML = verdictKey ? t(lang, verdictKey, { z: audit.z_score }) : "";
+function renderScorecard(lang, audit) {
+  const el = document.getElementById("scorecard");
+  // audit.json files written before the hot-number picks hold one unnamed method.
+  const methods = audit && (audit.methods || (audit.draws_audited ? [{ ...audit, method: "ensemble" }] : null));
+  el.innerHTML = methods
+    ? methods.map((m) => methodCardHTML(lang, m)).join("")
+    : `<div class="empty-state">${t(lang, "kpi_empty")}</div>`;
 }
 
 function renderChart(lang, audit) {
@@ -256,7 +267,7 @@ function renderAll(lang) {
   renderHotCold(lang, _stats);
   renderPairs(lang, _stats);
   renderHero(lang, _prediction);
-  renderKpis(lang, _audit);
+  renderScorecard(lang, _audit);
   renderChart(lang, _audit);
   renderHistory(lang, _audit);
 }

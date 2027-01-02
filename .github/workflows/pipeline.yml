@@ -39,7 +39,7 @@ jobs:
       - name: Compute hot numbers and pairs
         run: python scripts/stats.py
 
-      - name: Retrain and predict
+      - name: Pick numbers for the next draw
         if: steps.scrape.outputs.new_draws == 'true' || inputs.force
         run: python scripts/predict.py
 

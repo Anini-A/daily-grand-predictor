@@ -3,36 +3,33 @@ const TRANSLATIONS = {
     page_title: "Daily Grand Predictor",
     header_updated: "auto-updated after every draw",
 
-    h_ai_next_pick: "🎯 AI's next pick",
+    h_ai_next_pick: "🎯 Next pick",
     h_lucky_numbers: "🍀 Your lucky numbers",
-    h_how_ai_predicts: "🤖 How the AI predicts",
+    h_how_ai_predicts: "🎲 How the pick is made",
     h_forever_pick: "🔒 AI's forever pick",
     h_hot_cold: "🔥 Hot &amp; cold numbers",
     h_hot_pairs: "🤝 Hot pairs",
     h_honest_scorecard: "📊 Honest scorecard",
-    h_chart_title: "Model vs. random baseline, per draw",
+    h_chart_title: "Picks vs. random baseline, per draw",
     h_history_title: "Draw history",
 
-    explainer_p1: `Three machine-learning models &mdash; Random Forest, Gradient Boosting,
-        and XGBoost &mdash; get blended into one prediction. Each looks at a
-        different time horizon: the <strong>last 3 draws</strong> (recent form),
-        the <strong>last 22 draws'</strong> average and spread (medium-term trend),
-        and how <strong>overdue</strong> each number is based on its gap since it
-        last appeared (long-term memory).`,
-    explainer_p2: `Daily Grand is a fair, independent draw, so no model can
-        find a real edge &mdash; the scorecard below proves it honestly. Consider
-        this a fun extra, not a strategy.`,
-    why_change_q: "Why do the predictions barely change?",
-    why_change_a: `The models are trained to make their <strong>error</strong> as small as
-        possible against real draws &mdash; and because a fair lottery has no pattern
-        to learn, the safest low-error guess is simply the <em>average draw</em>.
-        Across the 1,000+ draws on record the five numbers average out to roughly
-        <strong>8, 17, 25, 33 and 42</strong>, with <strong>4</strong> the most common
-        Grand Number. So the pick keeps landing near those values and only nudges a
-        little as recent draws shift the averages. Predictions that barely move
-        aren't a bug &mdash; they're the honest result of there being nothing to predict.`,
+    explainer_p1: `Each pick is a lucky dip that leans towards <strong>hot numbers</strong>.
+        The more often a number came up in the <strong>last 50 draws</strong>, the
+        better its chance of being picked. Every number can still come up, and the
+        Grand Number is picked the same way. The draw date sets the dip, so each
+        draw gets its own pick.`,
+    explainer_p2: `Daily Grand is a fair, independent draw, so leaning towards hot
+        numbers doesn't improve the odds. We replayed 865 past draws and no method
+        did better than luck. Consider this a fun extra, not a strategy.`,
+    why_change_q: "Why are the older predictions almost all the same?",
+    why_change_a: `They came from a machine-learning model trained to keep its
+        <strong>error</strong> as small as possible. A fair lottery has no pattern to
+        learn, so its safest guess was simply the <em>average draw</em>, roughly
+        <strong>8, 17, 25, 33 and 42</strong>, and its picks barely moved. The
+        hot-number picks replaced it so that each draw gets a fresh set. The
+        scorecard below keeps the two apart.`,
     pairs_hint: "Number pairs that have landed together in the same draw most often.",
-    legend_model_hits: "Model hits",
+    legend_model_hits: "Pick hits",
     legend_random_baseline: "Random baseline",
     th_date: "Date",
     th_drawn: "Drawn",
@@ -53,24 +50,28 @@ const TRANSLATIONS = {
 
     hero_label: "Next predicted draw &mdash; {date}",
     hero_generated: "Generated {datetime}",
-    hero_disclaimer: "Daily Grand is a fair, independent draw. This pick is for fun &mdash; see the honest scorecard below for how the model actually performs.",
+    hero_disclaimer: "Daily Grand is a fair, independent draw. This pick is for fun &mdash; see the honest scorecard below for how the picks actually perform.",
     hero_empty: "No prediction available yet.",
 
     kpi_draws_audited: "Draws audited",
-    kpi_model_avg: "Model avg match",
+    kpi_model_avg: "Average matches",
     kpi_chance_of: "chance: {v}/5",
     kpi_edge: "Edge over chance",
     kpi_z: "z = {v}",
     kpi_grand_hits: "Grand Number hits",
     kpi_chance: "chance: {v}",
+    method_hot: "🔥 Hot-number picks (current)",
+    method_ensemble: "🤖 Machine-learning model (retired)",
+    method_empty: "No draws scored yet. Results appear after the first draw with a hot-number pick.",
     kpi_empty: "Not enough history to audit yet.",
 
-    verdict_chance: "<strong>z = {z}</strong> &mdash; in plain terms, the AI is scoring right in line with random guessing. Picture this number as a needle: <strong>0 is pure luck</strong>, and it would have to reach <strong>2</strong> to signal any real skill. At {z} it's nowhere close &mdash; exactly what you'd expect from a fair lottery.",
-    verdict_above: "<strong>z = {z}</strong> &mdash; the AI scored a little above random over this stretch, but with so few draws that's just a lucky run (it happens roughly 1 time in 40) and will drift back toward pure chance.",
-    verdict_below: "<strong>z = {z}</strong> &mdash; the AI scored a little below random over this stretch. That's also just luck &mdash; for random picks an unlucky run is exactly as likely as a lucky one.",
+    verdict_early: "Too early to judge: one good or bad draw still swings this score a lot. The verdict appears after 30 scored draws.",
+    verdict_chance: "<strong>z = {z}</strong> &mdash; in plain terms, these picks are scoring right in line with random guessing. Picture this number as a needle: <strong>0 is pure luck</strong>, and it would have to reach <strong>2</strong> to signal any real skill. At {z} it's nowhere close &mdash; exactly what you'd expect from a fair lottery.",
+    verdict_above: "<strong>z = {z}</strong> &mdash; these picks scored a little above random over this stretch, but with so few draws that's just a lucky run (it happens roughly 1 time in 40) and will drift back toward pure chance.",
+    verdict_below: "<strong>z = {z}</strong> &mdash; these picks scored a little below random over this stretch. That's also just luck &mdash; for random picks an unlucky run is exactly as likely as a lucky one.",
 
     chart_empty: "No draws to chart yet.",
-    chart_tooltip: "Model: {hits}/5 &middot; Random avg: {baseline}/5",
+    chart_tooltip: "Pick: {hits}/5 &middot; Random avg: {baseline}/5",
     history_empty: "No draws to show yet.",
     grand_hit: "🎯 Hit",
     grand_tip: "Predicted {pred}, drawn {act}",
@@ -80,39 +81,36 @@ const TRANSLATIONS = {
     page_title: "Daily Grand Predictor",
     header_updated: "mis à jour après chaque tirage",
 
-    h_ai_next_pick: "🎯 Le prochain choix de l'IA",
+    h_ai_next_pick: "🎯 Prochain choix",
     h_lucky_numbers: "🍀 Vos numéros chanceux",
-    h_how_ai_predicts: "🤖 Comment l'IA prédit",
+    h_how_ai_predicts: "🎲 Comment le choix est fait",
     h_forever_pick: "🔒 Le choix éternel de l'IA",
     h_hot_cold: "🔥 Numéros chauds et froids",
     h_hot_pairs: "🤝 Paires chaudes",
     h_honest_scorecard: "📊 Bilan honnête",
-    h_chart_title: "Modèle vs. base aléatoire, par tirage",
+    h_chart_title: "Choix vs. base aléatoire, par tirage",
     h_history_title: "Historique des tirages",
 
-    explainer_p1: `Trois modèles d'apprentissage automatique &mdash; Random Forest,
-        Gradient Boosting et XGBoost &mdash; sont combinés en une seule
-        prédiction. Chacun examine un horizon différent : les <strong>3 derniers
-        tirages</strong> (tendance récente), la <strong>moyenne et l'écart des 22
-        derniers tirages</strong> (tendance à moyen terme), et à quel point chaque
-        numéro est <strong>en retard</strong> selon son écart depuis sa dernière
-        apparition (mémoire à long terme).`,
-    explainer_p2: `Daily Grand est un tirage équitable et indépendant, donc aucun
-        modèle ne peut trouver un réel avantage &mdash; le bilan ci-dessous le
-        prouve honnêtement. Considérez ceci comme un supplément amusant, pas
-        une stratégie.`,
-    why_change_q: "Pourquoi les prédictions changent-elles à peine ?",
-    why_change_a: `Les modèles sont entraînés à rendre leur <strong>erreur</strong> la plus
-        petite possible face aux vrais tirages &mdash; et comme une loterie équitable
-        n'a aucun schéma à apprendre, la supposition la plus sûre est simplement le
-        <em>tirage moyen</em>. Sur les 1 000+ tirages enregistrés, les cinq numéros
-        se situent en moyenne autour de <strong>8, 17, 25, 33 et 42</strong>, avec
-        <strong>4</strong> comme numéro Grand le plus fréquent. Le choix reste donc
-        proche de ces valeurs et ne bouge qu'un peu quand les tirages récents
-        déplacent les moyennes. Des prédictions quasi immobiles ne sont pas un bug
-        &mdash; c'est le résultat honnête du fait qu'il n'y a rien à prédire.`,
+    explainer_p1: `Chaque choix est une pige au hasard qui penche vers les
+        <strong>numéros chauds</strong>. Plus un numéro est sorti souvent dans les
+        <strong>50 derniers tirages</strong>, plus il a de chances d'être choisi.
+        Tous les numéros peuvent quand même sortir, et le numéro Grand est choisi de
+        la même façon. La date du tirage détermine la pige, donc chaque tirage a son
+        propre choix.`,
+    explainer_p2: `Daily Grand est un tirage équitable et indépendant, donc pencher
+        vers les numéros chauds n'améliore pas les chances. Nous avons rejoué 865
+        tirages passés et aucune méthode n'a fait mieux que le hasard. Considérez ceci
+        comme un supplément amusant, pas une stratégie.`,
+    why_change_q: "Pourquoi les anciennes prédictions sont-elles presque toutes pareilles ?",
+    why_change_a: `Elles venaient d'un modèle d'apprentissage automatique entraîné à
+        garder son <strong>erreur</strong> la plus petite possible. Une loterie
+        équitable n'a aucun schéma à apprendre, donc sa supposition la plus sûre était
+        simplement le <em>tirage moyen</em>, environ <strong>8, 17, 25, 33 et
+        42</strong>, et ses choix bougeaient à peine. Les choix de numéros chauds
+        l'ont remplacé pour que chaque tirage ait une nouvelle combinaison. Le bilan
+        ci-dessous sépare les deux.`,
     pairs_hint: "Paires de numéros sorties ensemble le plus souvent dans le même tirage.",
-    legend_model_hits: "Coups du modèle",
+    legend_model_hits: "Coups du choix",
     legend_random_baseline: "Base aléatoire",
     th_date: "Date",
     th_drawn: "Tirés",
@@ -133,24 +131,28 @@ const TRANSLATIONS = {
 
     hero_label: "Prochain tirage prédit &mdash; {date}",
     hero_generated: "Généré le {datetime}",
-    hero_disclaimer: "Daily Grand est un tirage équitable et indépendant. Ce choix est pour le plaisir &mdash; consultez le bilan honnête ci-dessous pour voir comment le modèle se comporte réellement.",
+    hero_disclaimer: "Daily Grand est un tirage équitable et indépendant. Ce choix est pour le plaisir &mdash; consultez le bilan honnête ci-dessous pour voir les vrais résultats des choix.",
     hero_empty: "Aucune prédiction disponible pour le moment.",
 
     kpi_draws_audited: "Tirages analysés",
-    kpi_model_avg: "Moyenne de coups du modèle",
+    kpi_model_avg: "Moyenne de coups",
     kpi_chance_of: "hasard : {v}/5",
     kpi_edge: "Avantage sur le hasard",
     kpi_z: "z = {v}",
     kpi_grand_hits: "Coups du numéro Grand",
     kpi_chance: "hasard : {v}",
+    method_hot: "🔥 Choix de numéros chauds (actuel)",
+    method_ensemble: "🤖 Modèle d'apprentissage automatique (retiré)",
+    method_empty: "Aucun tirage évalué pour le moment. Les résultats apparaîtront après le premier tirage avec un choix de numéros chauds.",
     kpi_empty: "Pas encore assez d'historique pour analyser.",
 
-    verdict_chance: "<strong>z = {z}</strong> &mdash; en clair, l'IA obtient exactement le même résultat qu'un choix au hasard. Voyez ce chiffre comme une aiguille : <strong>0 = pur hasard</strong>, et il faudrait atteindre <strong>2</strong> pour indiquer une réelle compétence. À {z}, on en est loin &mdash; précisément ce qu'on attend d'une loterie équitable.",
-    verdict_above: "<strong>z = {z}</strong> &mdash; l'IA a fait un peu mieux que le hasard sur cette période, mais avec aussi peu de tirages ce n'est qu'un coup de chance (environ 1 fois sur 40) qui reviendra vers le pur hasard.",
-    verdict_below: "<strong>z = {z}</strong> &mdash; l'IA a fait un peu moins bien que le hasard sur cette période. C'est aussi juste de la chance &mdash; pour des choix aléatoires, une mauvaise passe est aussi probable qu'une bonne.",
+    verdict_early: "Trop tôt pour juger : un seul bon ou mauvais tirage change encore beaucoup ce résultat. Le verdict apparaîtra après 30 tirages évalués.",
+    verdict_chance: "<strong>z = {z}</strong> &mdash; en clair, ces choix obtiennent le même résultat que des choix au hasard. Voyez ce chiffre comme une aiguille : <strong>0 = pur hasard</strong>, et il faudrait atteindre <strong>2</strong> pour indiquer une réelle compétence. À {z}, on en est loin &mdash; précisément ce qu'on attend d'une loterie équitable.",
+    verdict_above: "<strong>z = {z}</strong> &mdash; ces choix ont fait un peu mieux que le hasard sur cette période, mais avec aussi peu de tirages ce n'est qu'un coup de chance (environ 1 fois sur 40) qui reviendra vers le pur hasard.",
+    verdict_below: "<strong>z = {z}</strong> &mdash; ces choix ont fait un peu moins bien que le hasard sur cette période. C'est aussi juste de la chance &mdash; pour des choix aléatoires, une mauvaise passe est aussi probable qu'une bonne.",
 
     chart_empty: "Aucun tirage à afficher pour le moment.",
-    chart_tooltip: "Modèle : {hits}/5 &middot; Moyenne aléatoire : {baseline}/5",
+    chart_tooltip: "Choix : {hits}/5 &middot; Moyenne aléatoire : {baseline}/5",
     history_empty: "Aucun tirage à afficher pour le moment.",
     grand_hit: "🎯 Réussi",
     grand_tip: "Prédit {pred}, tiré {act}",

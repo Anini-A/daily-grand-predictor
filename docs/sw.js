@@ -1,4 +1,4 @@
-const CACHE = "dg-predictor-v3";
+const CACHE = "dg-predictor-v4";
 const CORE_ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./i18n.js", "./manifest.json"];
 
 self.addEventListener("install", (event) => {

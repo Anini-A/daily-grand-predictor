@@ -1,10 +1,9 @@
-"""One-off utility: backfill future_draws.csv with walk-forward predictions
+"""One-off utility: backfill future_draws.csv with walk-forward picks
 for recent historical draws that predate automated predictions, so the
 dashboard's history table has a "Predicted" value for every visible row.
 
-Each backfilled prediction trains only on draws strictly before it (via
-predict.train_and_predict's target_idx) - a genuine walk-forward prediction,
-not hindsight, since it can't see the draw it's predicting.
+Each backfilled pick uses only draws strictly before it (via
+predict.make_pick's target_idx), so it can't see the draw it's picking for.
 
 Usage: python scripts/backfill.py [n]   (n = how many recent draws to fill, default 25)
 """
@@ -42,7 +41,7 @@ def main(n=N_DEFAULT):
     for i, idx in enumerate(targets, 1):
         row = df.iloc[idx]
         date = datetime(int(row["year"]), int(row["month"]), int(row["day"]))
-        res = predict.train_and_predict(df, target_idx=idx)
+        res = predict.make_pick(df, date, target_idx=idx)
         predict.save_prediction(date, res)
         print(f"  [{i}/{len(targets)}] {date.strftime('%Y-%m-%d')}: {res[:5]} + Grand {res[5]}")
 

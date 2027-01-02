@@ -27,7 +27,7 @@
   <div class="dashboard">
 
     <section class="panel pos-l1">
-      <h2 class="section" data-i18n="h_ai_next_pick">🎯 AI's next pick</h2>
+      <h2 class="section" data-i18n="h_ai_next_pick">🎯 Next pick</h2>
       <div class="card glass long hero" id="hero">
         <div class="empty-state">Loading&hellip;</div>
       </div>
@@ -41,19 +41,12 @@
     </section>
 
     <section class="panel pos-l2">
-      <h2 class="section" data-i18n="h_how_ai_predicts">🤖 How the AI predicts</h2>
+      <h2 class="section" data-i18n="h_how_ai_predicts">🎲 How the pick is made</h2>
       <div class="card glass long explainer">
-        <p data-i18n="explainer_p1">Three machine-learning models &mdash; Random Forest, Gradient Boosting,
-        and XGBoost &mdash; get blended into one prediction. Each looks at a
-        different time horizon: the <strong>last 3 draws</strong> (recent form),
-        the <strong>last 22 draws'</strong> average and spread (medium-term trend),
-        and how <strong>overdue</strong> each number is based on its gap since it
-        last appeared (long-term memory).</p>
-        <p class="hint" data-i18n="explainer_p2">Daily Grand is a fair, independent draw, so no model can
-        find a real edge &mdash; the scorecard below proves it honestly. Consider
-        this a fun extra, not a strategy.</p>
+        <p data-i18n="explainer_p1"></p>
+        <p class="hint" data-i18n="explainer_p2"></p>
         <details class="why-change">
-          <summary data-i18n="why_change_q">Why do the predictions barely change?</summary>
+          <summary data-i18n="why_change_q">Why are the older predictions almost all the same?</summary>
           <p data-i18n="why_change_a"></p>
         </details>
       </div>
@@ -87,17 +80,16 @@
   <section class="panel panel--full">
     <h2 class="section" data-i18n="h_honest_scorecard">📊 Honest scorecard</h2>
     <div class="card glass long">
-      <div class="kpi-row" id="kpis"></div>
-      <p class="verdict" id="verdict"></p>
+      <div id="scorecard"></div>
     </div>
   </section>
 
   <section class="panel panel--full">
-    <h2 class="section" data-i18n="h_chart_title">Model vs. random baseline, per draw</h2>
+    <h2 class="section" data-i18n="h_chart_title">Picks vs. random baseline, per draw</h2>
     <div class="card glass">
       <div class="chart" id="chart"></div>
       <div class="legend">
-        <span><span class="swatch" style="background:var(--accent)"></span><span data-i18n="legend_model_hits">Model hits</span></span>
+        <span><span class="swatch" style="background:var(--accent)"></span><span data-i18n="legend_model_hits">Pick hits</span></span>
         <span><span class="swatch" style="background:var(--gray-context)"></span><span data-i18n="legend_random_baseline">Random baseline</span></span>
       </div>
     </div>
